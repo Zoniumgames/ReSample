@@ -1,0 +1,23 @@
+
+name: Windows x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: cmake -S . -B build -A x64
+
+      - run: cmake --build build --config Release --parallel 2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReSample-0.2.0-Windows-x64
+          path: |
+            build/ReSample_artefacts/Release/VST3/
+            build/ReSample_artefacts/Release/Standalone/
