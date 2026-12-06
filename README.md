@@ -1,4 +1,4 @@
-# ReSample v0.2.0 — Zonium
+# ReSample v0.2.1 — Zonium
 Experimental native C++17 / JUCE 8.0.4 sampler for Windows x64.
 
 Upload the contents of this directory (including .github) to a GitHub repository. Enable Actions, run Windows x64, download the artifact. Copy the entire ReSample.vst3 bundle into C:\Program Files\Common Files\VST3 and rescan in your DAW. Standalone is included.
