@@ -1,6 +1,3 @@
-# ReSample v0.3.0 — Visual Editing Update
-Windows x64 VST3 + Standalone. JUCE 8.0.4 / C++17. Manual GitHub Actions workflow.
-
-Drag a file into the waveform or use Open file. Root note is detected on load; use arrows to change it. Purple keyboard stripe marks the root. Playback modes are buttons. Drag loop handles directly; playback starts at the natural beginning (reverse starts at the end). Drag waveform to select; Shift-drag bypasses loop handles. Click to place the insertion cursor. Cut removes selection; Trim keeps selection. Fades, normalize and reverse affect selection or entire sample if none. Silence inserts one second at cursor. Undo/Redo retain up to eight edits. Drag overview center to pan, edges to zoom, or use mouse wheel over waveform. ADSR graph follows knobs. White line shows a current playback voice.
-
-Build: upload repository contents including .github, Actions > Windows x64 > Run workflow. No automatic builds. Previous v0.2.2 archive unchanged. Recording, external FX hosting and independent time stretching remain pending. Source revision has not been compiled or tested in Windows.
+# ReSample v0.4.0 — experimental
+Windows x64, JUCE 8.0.4. Run Windows x64 manually in Actions. VST3 and Standalone.
+Tabs, marker handles, reverse playback, reverse all/selection, loop only, envelope grid and FX rack. FX loads a selected VST3 file/bundle, opens its editor on second click, and renders the chain with a fixed five-second tail. Slots clear on completion. FX preview, latency compensation, crash isolation and adjustable tail are not implemented. Rendering and scanning are synchronous and may freeze the UI temporarily. FX slots are editor-local and not saved. No Windows build/runtime validation performed.
