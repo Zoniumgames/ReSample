@@ -1,3 +1,2 @@
-# ReSample v0.5.0 — experimental
-Windows x64, JUCE 8.0.4. Run Windows x64 manually in Actions. VST3 and Standalone.
-Tabs, marker handles, reverse playback, reverse all/selection, loop only, envelope grid and FX rack. FX loads a selected VST3 file/bundle, opens its editor on second click, and renders the chain with a fixed five-second tail. Slots clear on completion. FX preview, latency compensation, crash isolation and adjustable tail are not implemented. Rendering and scanning are synchronous and may freeze the UI temporarily. FX slots are editor-local and not saved. No Windows build/runtime validation performed.
+# ReSample v0.5.2
+UI refinement based on v0.5.1. Orbitron is downloaded from Google Fonts at CMake configure time and embedded using JUCE BinaryData, along with its SIL OFL license. The variable font default weight is used; SemiBold is not guaranteed. The workflow includes the license in the build artifact. Internet access is required at configure time. No changes to the FX or audio engine. Windows compilation and host sizing remain untested. Warp remains Coming Soon. Run the Windows x64 workflow manually.
