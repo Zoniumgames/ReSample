@@ -1,3 +1,3 @@
-# ReSample v0.4.0 — experimental
+# ReSample v0.5.0 — experimental
 Windows x64, JUCE 8.0.4. Run Windows x64 manually in Actions. VST3 and Standalone.
 Tabs, marker handles, reverse playback, reverse all/selection, loop only, envelope grid and FX rack. FX loads a selected VST3 file/bundle, opens its editor on second click, and renders the chain with a fixed five-second tail. Slots clear on completion. FX preview, latency compensation, crash isolation and adjustable tail are not implemented. Rendering and scanning are synchronous and may freeze the UI temporarily. FX slots are editor-local and not saved. No Windows build/runtime validation performed.
