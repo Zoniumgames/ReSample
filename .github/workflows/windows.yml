@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ReSample-0.5.2-Windows-x64
+          name: ReSample-0.6.0-Windows-x64
           path: |
             build/ReSample_artefacts/Release/VST3/
             build/ReSample_artefacts/Release/Standalone/
