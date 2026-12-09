@@ -6,7 +6,7 @@
 
 **A free, modern chromatic sampler and audio editor by Zonium.**
 
-![Version](https://img.shields.io/badge/version-0.6.1-B49AF0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.6.2-B49AF0?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-BETA-F0B95B?style=for-the-badge)
 ![Price](https://img.shields.io/badge/price-FREE-78C6A3?style=for-the-badge)
 
@@ -16,11 +16,11 @@
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![JUCE](https://img.shields.io/badge/JUCE-8.0.4-83B819?style=flat-square&logo=juce&logoColor=white)
 
-[Features](#-features) · [Installation](#-installation) · [Roadmap](#-roadmap) · [Build from source](#-build-from-source) · [Feedback](#-feedback)
+[Features](#-features) · [Analog Studio](#-analog-studio-interface) · [Installation](#-installation) · [Roadmap](#-roadmap) · [Build from source](#-build-from-source) · [Feedback](#-feedback)
 
-<img src="assets/resample-spectral.png" alt="ReSample stereo spectral waveform and sampler controls" width="900">
+<img src="assets/resample-analog.png" alt="ReSample v0.6.2 Analog theme with brushed aluminum panel, metallic knobs and spectral waveform" width="900">
 
-<sub>Development preview from v0.6.0 — current beta: v0.6.1.</sub>
+<sub>ReSample v0.6.2 — Analog theme. Actual plugin screenshot.</sub>
 
 </div>
 
@@ -34,7 +34,30 @@ Turn a recording, a drum hit, a vocal, or a synthesizer sample into a playable i
 
 Built for producers who enjoy hands-on sound design, fast experimentation, and a clean, focused workflow.
 
-> **Beta v0.6.1:** The current Windows build has passed hands-on testing in REAPER. Wider DAW, system, and third-party plugin compatibility testing is welcome.
+> **Beta v0.6.2 — Analog Studio Update:** The latest Windows build has passed hands-on testing in REAPER, including theme switching, presets and FX. Wider DAW, system, and third-party plugin compatibility testing is welcome.
+
+## 🎨 Analog Studio Interface
+
+A hardware-inspired interface, entirely rendered in C++ and JUCE. The Analog Studio Update brings the tactile look of professional studio equipment to ReSample while preserving its existing sampling and editing workflow.
+
+- **Analog:** brushed aluminum control panel and machined metallic knobs (default).
+- **Analog Dark:** dark metal finish with the same hardware-inspired details.
+- **Modern:** the original minimalist interface.
+- Procedural metal finishes, angular reflections, engraved details, beveled buttons, subtle indicator lights and recessed parameter displays.
+- Cached static artwork and live parameter indicators — no external textures, PNGs, SVG assets or pre-rendered 3D graphics are required by the plugin interface.
+- Theme preference is saved locally, independently of instrument presets.
+
+<div align="center">
+<img src="assets/resample-analog-dark.png" alt="ReSample v0.6.2 Analog Dark theme with stereo spectral waveform and metallic knobs" width="900">
+<br>
+<sub>Analog Dark — actual plugin screenshot from v0.6.2.</sub>
+</div>
+
+### ✨ A little hidden feature
+
+Click the **ReSample logo** in the upper-left corner to open the appearance menu. Hovering over the logo subtly brightens it. Choose Analog, Analog Dark or Modern to change the interface instantly — no additional toolbar button and no restart required.
+
+> The interface artwork is generated in code. The screenshots in this README are documentation images, not assets used by the plugin.
 
 ## ✨ Features
 
@@ -64,12 +87,6 @@ Built for producers who enjoy hands-on sound design, fast experimentation, and a
 - Reverse the entire sample or a selected region.
 - Mono to Stereo and Stereo to Mono conversion.
 - Undo and Redo for supported audio editing operations.
-
-<div align="center">
-<img src="assets/resample-envelope.png" alt="ReSample envelope editor with dynamic ADSR graph" width="900">
-<br>
-<sub>Development preview from v0.6.0.</sub>
-</div>
 
 ### 🔌 External VST3 effects rack
 
@@ -117,7 +134,7 @@ Load a sample, set its root note and playback mode, shape the sound, and store y
 
 ### Windows — VST3
 
-1. Download the latest Windows build from this repository's **Releases** section, once published. Alternatively, build from source using the instructions below.
+1. Download the latest Windows build from this repository's [**Releases**](../../releases) section. Alternatively, build from source using the instructions below.
 2. Extract the downloaded archive.
 3. Copy the entire `ReSample.vst3` bundle into:
 
@@ -138,6 +155,7 @@ Extract the standalone build and run `ReSample.exe`. Configure the audio device 
 Documents/
 └── Zonium/
     └── ReSample/
+        ├── Appearance.txt
         ├── FXCatalog.xml
         └── Presets/
             ├── BASS/
@@ -159,7 +177,8 @@ The roadmap is a development guide, not a fixed release schedule. Features and v
 | Milestone | Focus | Status |
 | :--- | :--- | :--- |
 | v0.6.0 | Advanced waveform, FX browser and sound library | ✅ Complete |
-| v0.6.1 | Visual polish, zoom, ADSR and root-note fixes | ✅ Current beta |
+| v0.6.1 | Visual polish, zoom, ADSR and root-note fixes | ✅ Complete |
+| v0.6.2 | Analog Studio, procedural UI, hidden theme menu and Warp text fix | ✅ Current beta |
 | v0.6.x | Broader compatibility, performance and stability testing | 🔬 Beta testing |
 | v0.7.x | Warp and independent time stretching | 📋 Planned |
 | v0.8.x | Loop crossfade and resonant filters | 📋 Proposed |
@@ -176,6 +195,15 @@ The roadmap is a development guide, not a fixed release schedule. Features and v
 - [ ] macOS native builds.
 - [ ] Broader DAW and external VST3 compatibility testing.
 - [ ] Improved FX scanning resilience and error recovery.
+
+## 🆕 What's new in v0.6.2
+
+- Introduced Analog and Analog Dark alongside the original Modern theme.
+- Added realistic, code-generated metallic knobs, brushed panels, beveled controls and shaded piano keys.
+- Added a hidden appearance menu accessible from the ReSample logo, with subtle hover feedback.
+- Saved the last selected appearance between sessions.
+- Corrected the Warp placeholder text to `WARP - COMING SOON`.
+- Retained the existing sampling engine, waveform editor, FX hosting and preset system from v0.6.1.
 
 ## 🧪 Beta notes
 
