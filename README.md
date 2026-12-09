@@ -1,19 +1,254 @@
-# ReSample 0.6.1 — Visual Polish
-C++17 / JUCE 8.0.4, Windows x64 VST3 and Standalone. Derived from the user-validated 0.5.2. Warp stays Coming Soon. Orbitron is fetched by CMake as in 0.5.2.
+<div align="center">
 
-## 0.6.1 fixes (derived from the user-tested 0.6.0)
-- Integer display for pan, sustain and milliseconds without altering parameter resolution.
-- Piano octave labels use MIDI 60 = C4, matching root note readout.
-- ADSR continuously scaled time axis with live knob values and readable adaptive grid.
-- Save button uses a floppy disk icon and keeps the existing Save action.
-- Waveform uses min/max over each pixel's sample interval, cached peak blocks and cached rendered images; no abrupt switch to single-sample preview at the former cache threshold. FFT palette and stereo lanes retained.
-- Preset, FX and audio engine behavior unchanged. Windows build and host verification still required for this revision.
+# ReSample
 
-## 0.6.0 features
-- Add FX, shared on-disk catalog at Documents/Zonium/ReSample/FXCatalog.xml, background scan progress, category submenus, search and manual rescan, automatic editor opening.
-- ADSR uses a seconds/milliseconds grid with a 250 ms illustrative sustain hold. Numeric controls format units and allow typed input via editable value boxes.
-- Stereo waveform lanes, optional FFT dominant-band coloring, background analysis, mono duplication and stereo average, undo/redo for conversions.
-- Preset menu in header: Save / Save As, search by name, category submenus, import/export, rename/delete. Self-contained .rspreset is a JUCE ValueTree binary including PCM float data, parameters, FX descriptions and state, and display settings. Shared library in Documents/Zonium/ReSample/Presets. DAW state uses the same serialization; old 0.5.2 state remains readable. External unrendered VST3 FX require the original plugin installation.
+### More than a sampler. Your sound design workflow in one plugin.
 
-## Build
-Manual GitHub Actions workflow only. No Windows compilation or runtime test was possible in the authoring environment (JUCE download unavailable). The scan worker, FX state restore, preset operations, editable controls and spectral renderer need real host testing. No sandboxing of external FX. Category quality depends on plugin metadata. Preset name-change tracking and previous/next navigation are not implemented. No migration of external FX state from old projects that never stored it. The scan is in-process; faulty plugins can crash or stall it.
+**A free, modern chromatic sampler and audio editor by Zonium.**
+
+![Version](https://img.shields.io/badge/version-0.6.1-B49AF0?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-BETA-F0B95B?style=for-the-badge)
+![Price](https://img.shields.io/badge/price-FREE-78C6A3?style=for-the-badge)
+
+![Windows](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white)
+![VST3](https://img.shields.io/badge/VST3-Instrument-B49AF0?style=flat-square)
+![Standalone](https://img.shields.io/badge/Standalone-Available-34343E?style=flat-square)
+![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![JUCE](https://img.shields.io/badge/JUCE-8.0.4-83B819?style=flat-square&logo=juce&logoColor=white)
+
+[Features](#-features) · [Installation](#-installation) · [Roadmap](#-roadmap) · [Build from source](#-build-from-source) · [Feedback](#-feedback)
+
+<img src="assets/resample-spectral.png" alt="ReSample stereo spectral waveform and sampler controls" width="900">
+
+<sub>Development preview from v0.6.0 — current beta: v0.6.1.</sub>
+
+</div>
+
+---
+
+## 🎹 Overview
+
+ReSample combines the immediacy of a classic chromatic sampler with an integrated waveform editor, a five-slot external VST3 effects rack, and a self-contained preset library.
+
+Turn a recording, a drum hit, a vocal, or a synthesizer sample into a playable instrument. Edit it, shape its envelope, audition your favorite effects, render the FX chain into the audio, and save the result as a reusable instrument — without leaving ReSample.
+
+Built for producers who enjoy hands-on sound design, fast experimentation, and a clean, focused workflow.
+
+> **Beta v0.6.1:** The current Windows build has passed hands-on testing in REAPER. Wider DAW, system, and third-party plugin compatibility testing is welcome.
+
+## ✨ Features
+
+### 🎛️ Sampler engine
+
+- Up to 32 voices of polyphony and MIDI-controlled chromatic playback.
+- Gate, One Shot, Forward Loop and Ping Pong playback modes.
+- Reverse and Loop Only controls.
+- Gain, pan, pitch tuning and playback speed controls.
+- Automatic root-note detection with manual adjustment and a visual MIDI keyboard.
+- Interactive sample and loop boundaries.
+
+### 🌈 Advanced waveform display
+
+- Classic and Spectral waveform modes.
+- FFT-based color visualization of dominant frequency bands.
+- Separate left and right waveform lanes for stereo samples.
+- Smooth zoom and navigation with a waveform overview.
+- BPM-synchronized musical grid and optional snapping.
+- Cached peak rendering for consistent amplitude visualization across zoom levels.
+
+### 📐 Envelope and audio editor
+
+- Attack, Decay, Sustain and Release controls with a live, adaptive time-scale graph.
+- Editable parameter values with readable units.
+- Normalize, trim, cut, fade in/out and insert silence.
+- Reverse the entire sample or a selected region.
+- Mono to Stereo and Stereo to Mono conversion.
+- Undo and Redo for supported audio editing operations.
+
+<div align="center">
+<img src="assets/resample-envelope.png" alt="ReSample envelope editor with dynamic ADSR graph" width="900">
+<br>
+<sub>Development preview from v0.6.0.</sub>
+</div>
+
+### 🔌 External VST3 effects rack
+
+One of ReSample's defining features: bring your own compatible VST3 effects into the sampler.
+
+- Five FX slots with individual plugin editor windows.
+- Searchable, categorized FX browser.
+- Background scanning, progress indication and manual rescanning.
+- Persistent plugin catalog shared across sessions and instances.
+- FX auditioning and offline processing directly into the sample.
+- Recall unrendered effects and their saved settings when loading presets, provided the original plugins are installed and compatible.
+
+### 💾 Sound library and presets
+
+- Self-contained `.rspreset` files containing sample audio, instrument parameters and saved FX states.
+- Save, Save As, Search, Import, Export, Rename and Delete.
+- Shared preset library across ReSample instances.
+- Organized categories: BASS, SYNTH, LEAD, BELL, PAD, PLUCK, DRUM, KEYS, FX and OTHER.
+- DAW project state serialization for restoring your instrument and settings.
+- CLEAR resets the current instrument without deleting your preset library or FX catalog.
+
+## ⚡ Workflow
+
+```text
+Import audio → Edit sample → Shape ADSR → Add VST3 FX
+                                ↓
+                  Audition / Render FX chain
+                                ↓
+                   Play & save your instrument
+```
+
+Load a sample, set its root note and playback mode, shape the sound, and store your creation as a portable ReSample preset. Render effects when you want the processed sound baked into the sample, or preserve the FX settings for later editing.
+
+## 🖥️ Platform support
+
+| Platform | Architecture | Format | Status |
+| :--- | :--- | :--- | :--- |
+| 🪟 Windows | x64 | VST3 / Standalone | ✅ Available in beta |
+| 🐧 Linux | To be confirmed | Planned | 🚧 Coming soon |
+| 🍎 macOS | To be confirmed | Planned | 🚧 Coming soon |
+
+**Linux and macOS are on the roadmap.** Native builds, packaging and host compatibility must be validated before release. No release dates have been announced.
+
+## 📦 Installation
+
+### Windows — VST3
+
+1. Download the latest Windows build from this repository's **Releases** section, once published. Alternatively, build from source using the instructions below.
+2. Extract the downloaded archive.
+3. Copy the entire `ReSample.vst3` bundle into:
+
+   ```text
+   C:\Program Files\Common Files\VST3\
+   ```
+
+4. Rescan VST3 plugins in your DAW.
+5. Add ReSample as a virtual instrument on a MIDI or instrument track.
+
+### Windows — Standalone
+
+Extract the standalone build and run `ReSample.exe`. Configure the audio device and MIDI input as needed. A DAW is not required.
+
+### 📂 Local data
+
+```text
+Documents/
+└── Zonium/
+    └── ReSample/
+        ├── FXCatalog.xml
+        └── Presets/
+            ├── BASS/
+            ├── SYNTH/
+            ├── LEAD/
+            ├── BELL/
+            ├── PAD/
+            ├── PLUCK/
+            ├── DRUM/
+            ├── KEYS/
+            ├── FX/
+            └── OTHER/
+```
+
+## 🗺️ Roadmap
+
+The roadmap is a development guide, not a fixed release schedule. Features and version numbers may change based on beta feedback.
+
+| Milestone | Focus | Status |
+| :--- | :--- | :--- |
+| v0.6.0 | Advanced waveform, FX browser and sound library | ✅ Complete |
+| v0.6.1 | Visual polish, zoom, ADSR and root-note fixes | ✅ Current beta |
+| v0.6.x | Broader compatibility, performance and stability testing | 🔬 Beta testing |
+| v0.7.x | Warp and independent time stretching | 📋 Planned |
+| v0.8.x | Loop crossfade and resonant filters | 📋 Proposed |
+| v0.9.x | Modulation and additional sound-design tools | 📋 Proposed |
+| v1.0.0 | First stable public release | 🎯 Goal |
+
+### 🚀 Coming soon
+
+- [ ] **Warp:** time stretching independent of pitch.
+- [ ] Loop crossfade for smoother loop transitions.
+- [ ] Low-pass, high-pass and band-pass filters.
+- [ ] LFO-based parameter modulation.
+- [ ] Linux native builds.
+- [ ] macOS native builds.
+- [ ] Broader DAW and external VST3 compatibility testing.
+- [ ] Improved FX scanning resilience and error recovery.
+
+## 🧪 Beta notes
+
+- Windows x64 is the currently tested target; other platforms are not yet supported.
+- REAPER is the primary validated DAW. Other VST3 hosts may work but have not been comprehensively tested.
+- Sample import currently accepts files up to five minutes long. Mono and stereo audio are supported; available codecs depend on the build.
+- External FX run in-process. A faulty or incompatible third-party plugin may cause instability or interrupt scanning.
+- Unrendered effects in presets require the corresponding compatible VST3 plugins on the destination system. Rendered audio does not require those effects to reproduce the baked-in processing.
+- Warp is not implemented in the current beta.
+
+Keep a backup of important projects and presets while testing beta builds.
+
+## 🛠️ Build from source
+
+### Requirements
+
+- Git
+- CMake 3.22 or newer
+- Visual Studio 2022 with the Desktop development with C++ workload and Windows SDK
+- Internet access for JUCE and the Orbitron font dependencies
+
+ReSample is written in C++17 using JUCE 8.0.4. The CMake configuration fetches its dependencies automatically.
+
+Run these commands from the repository root in a configured Windows development environment:
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel 2
+```
+
+Build outputs:
+
+```text
+build/ReSample_artefacts/Release/VST3/
+build/ReSample_artefacts/Release/Standalone/
+```
+
+### 🤖 GitHub Actions
+
+The included Windows x64 workflow is manually triggered:
+
+1. Open the repository's **Actions** tab.
+2. Select **Windows x64**.
+3. Click **Run workflow**.
+4. Once the build succeeds, download the generated artifact.
+
+## 💬 Feedback
+
+Beta feedback is welcome! Open an issue in the repository to report bugs, suggest improvements or share compatibility results.
+
+For bug reports, please include:
+
+- ReSample version, operating system and DAW version.
+- VST3 or standalone format.
+- Steps to reproduce and expected versus actual behavior.
+- Screenshots or logs, when available.
+- Names and versions of any third-party FX involved.
+
+## 📜 License and credits
+
+ReSample is developed by **Zonium** and intended to be available free of charge. Free distribution does not itself establish an open-source license. The current source snapshot does not include a project license; consult the repository's license terms once published before redistributing or modifying the project. Third-party dependencies retain their own licenses.
+
+- [JUCE](https://juce.com/) — audio application and plugin framework.
+- [Orbitron](https://fonts.google.com/specimen/Orbitron) — typeface, distributed under the SIL Open Font License.
+
+---
+
+<div align="center">
+
+**ReSample by Zonium**
+
+*Create. Transform. Resample.*
+
+⭐ If ReSample becomes part of your workflow, consider starring the repository.
+
+</div>
